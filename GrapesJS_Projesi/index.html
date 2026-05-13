@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Builder</title>
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+    <script src="https://unpkg.com/grapesjs"></script>
+    <script src="https://unpkg.com/grapesjs-blocks-basic"></script>
+    <style>
+        body, html { height: 100%; margin: 0; }
+        #editor { height: 100vh; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <div id="editor"></div>
+    <script>
+        const editor = grapesjs.init({
+            container: '#editor',
+            fromElement: true,
+            height: '100vh',
+            width: 'auto',
+            plugins: ['gjs-blocks-basic'],
+            storageManager: {
+                type: 'remote',
+                stepsBeforeSave: 1,
+                options: {
+                    remote: {
+                        urlStore: 'http://127.0.0.1:5000/save',
+                        fetchOptions: { method: 'POST' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
